@@ -608,3 +608,13 @@
     for (let r = 0; r < bg.rows; r++) {
       for (let c = 0; c < bg.cols; c++) {
         if (bg.skip[r * bg.cols + c]) continue;
+        // Layered waves = cheap smooth noise.
+        const n = Math.sin(c * 0.09 + tm * 0.35) + Math.sin(r * 0.15 - tm * 0.25 + c * 0.03) +
+                  Math.sin((c + r) * 0.05 + tm * 0.2);
+        const v = (n + 3) / 6;                                   // 0..1
+        // Diagonal beam from the top-left corner.
+        const u = c / bg.cols, w = r / bg.rows;
+        const beam = Math.exp(-Math.pow((u - 0.15 - w * 0.55) * 4.2, 2)) * (1 - w * 0.5);
+        const level = v * (0.35 + beam * 0.9);
+        if (level < 0.26) continue;
+        ctx.globalAlpha = fade * clamp((level - 0.26) * (dark ? 0.9 : 0.6), 0, 0.45);
