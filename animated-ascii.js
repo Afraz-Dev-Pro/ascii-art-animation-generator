@@ -758,3 +758,13 @@
     calib = { done: true };
   }
 
+  // ---------- Interaction ----------
+  const setMouse = (x, y) => {
+    if (!mouse.active && mouse.presence < 0.05) { mouse.sx = x; mouse.sy = y; }  // no swoop in from far away
+    mouse.x = x; mouse.y = y; mouse.active = true;
+  };
+  window.addEventListener("pointermove", (e) => setMouse(e.clientX, e.clientY));
+  document.addEventListener("pointerleave", () => { mouse.active = false; });
+  window.addEventListener("blur", () => { mouse.active = false; });
+  window.addEventListener("pointerdown", (e) => {
+    if (e.target.closest && e.target.closest("#welcome, #toast pre")) return;
