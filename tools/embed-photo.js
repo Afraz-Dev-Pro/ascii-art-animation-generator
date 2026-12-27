@@ -8,3 +8,13 @@
 const fs = require("fs");
 const path = require("path");
 
+const file = process.argv[2];
+if (!file || !fs.existsSync(file)) {
+  console.error("Usage: node tools/embed-photo.js <photo.jpg|photo.png>");
+  process.exit(1);
+}
+const MIME_TYPES = {
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  png: "image/png",
+  gif: "image/gif",
