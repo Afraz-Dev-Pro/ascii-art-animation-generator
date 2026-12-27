@@ -788,3 +788,13 @@
     }
     if (k === "r") startTime = performance.now();
     if (k === "d") debug = !debug;
+    if (k === "c") startCalib();
+    if (k === "escape" && calib) { calib = null; showToast(""); }
+  });
+  let resizeTimer;
+  window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(build, 150); });
+
+  document.body.dataset.theme = theme;
+  build();   // size the canvas right away, even before a photo is chosen
+  if (window.PORTRAIT_SRC) load(window.PORTRAIT_SRC);
+  else if (welcome) welcome.hidden = false;   // no photo yet: show the "choose a photo" screen
