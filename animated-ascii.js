@@ -418,3 +418,13 @@
     mouse.sx += (mouse.x - mouse.sx) * 0.14;
     mouse.sy += (mouse.y - mouse.sy) * 0.14;
     mouse.presence += ((mouse.active ? 1 : 0) - mouse.presence) * 0.06;
+
+    drawBackdrop(t, motion, dark);
+
+    // Camera: starts close on the eyes and pulls back during the reveal,
+    // then keeps a slow drift and gentle push-in.
+    const face = settings.face || { x: 0.5, y: 0.35 };
+    const eyeY = eyes.length ? eyes[0].cy / rows : face.y;
+    const intro = easeOut(t / (REVEAL_SECONDS + 1.6));
+    const fx = offsetX + face.x * cols * cellW;
+    const fy = offsetY + (eyeY + (face.y - eyeY) * intro) * rows * cellH;
