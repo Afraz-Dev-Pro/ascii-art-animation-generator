@@ -228,3 +228,13 @@
     }
 
     // Stretch the tones so the darkest 3% and brightest 3% use the full ramp.
+    const sorted = cells.map((k) => k.lum).sort((a, b) => a - b);
+    const lo = sorted[Math.floor(sorted.length * 0.03)] ?? 0, hi = sorted[Math.floor(sorted.length * 0.97)] ?? 1;
+    if (hi - lo > 1e-4) {
+      for (const k of cells) if (!k.hand) k.lum = clamp((k.lum - lo) / (hi - lo), 0, 1);
+    }
+
+    // Feather: how many cells each character is from the background (or the photo's edge).
+    // Characters near the edge fade out, so the portrait melts into the backdrop.
+    const FEATHER = Math.round(60 / cellH);   // ~60px soft edge, whatever the character size
+    const dist = new Float32Array(cols * rows).fill(FEATHER);
