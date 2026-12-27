@@ -618,3 +618,13 @@
         const level = v * (0.35 + beam * 0.9);
         if (level < 0.26) continue;
         ctx.globalAlpha = fade * clamp((level - 0.26) * (dark ? 0.9 : 0.6), 0, 0.45);
+        ctx.fillText(BG_RAMP[clamp(Math.floor(level * BG_RAMP.length), 1, BG_RAMP.length - 1)], S.x + c * bg.w, S.y + r * bg.h);
+      }
+    }
+    ctx.globalAlpha = 1;
+
+    // Floating dust motes.
+    ctx.fillStyle = dark ? "rgba(255,255,255,0.35)" : "rgba(0,0,0,0.2)";
+    for (const d of dust) {
+      const x = S.x + ((d.x + t * 0.004 * d.s) % 1) * S.w;
+      const rawY = (d.y - t * 0.006 * d.s) % 1;
