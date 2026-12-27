@@ -78,3 +78,13 @@ In `animated-ascii.js` you can also change:
 
 - **Background:** a plain white/light backdrop or a cut-out PNG with transparency works best.
   The background is removed automatically, and loose flyaway hairs over it are kept as faint strokes.
+- **Lighting:** an evenly lit face with a clear contrast against the hair.
+- **Framing:** head and shoulders, face roughly in the upper middle. Landscape or portrait both work.
+- **Size:** around 700–1200 px wide is plenty; bigger photos just make `my-portrait.js` larger.
+
+## Controls
+
+| Do this | What happens |
+|---|---|
+| Move the mouse | Gentle ripples and a soft spotlight follow the cursor; the eyes follow you |
+| Click / tap | A ripple spreads through the portrait |
