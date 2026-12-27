@@ -88,3 +88,13 @@
     cols = Math.max(1, Math.round((rows * imgAspect) / CHAR_ASPECT));
     cellH = portraitH / rows; cellW = cellH * CHAR_ASPECT;
     offsetX = stage.x + (stage.w - cols * cellW) / 2;
+    offsetY = W >= H ? stage.y + stage.h * 0.04 : stage.y + (stage.h - rows * cellH) / 2;
+    mouseRadius = Math.max(100, stage.h * 0.16);
+
+    // Shrink the photo to one pixel per character and read the pixels.
+    const off = document.createElement("canvas");
+    off.width = cols; off.height = rows;
+    const octx = off.getContext("2d", { willReadFrequently: true });
+    octx.imageSmoothingQuality = "high";
+    octx.drawImage(image, 0, 0, cols, rows);
+    let px;
