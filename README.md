@@ -28,3 +28,13 @@ server, and **your photo never leaves your computer**.
 
 That's the whole portrait, live in your browser. Read on to make it permanent and fine-tune it.
 
+## 2. Make it permanent (so it opens straight to your portrait)
+
+Browsers can't read the pixels of a local image file on their own, so a tiny script bakes
+your photo into a file the page can load. It needs [Node.js](https://nodejs.org) (no packages).
+
+1. Copy your photo into this folder, e.g. `my-photo.jpg`.
+2. In a terminal, in this folder, run:
+   ```bash
+   node tools/embed-photo.js my-photo.jpg
+   ```
