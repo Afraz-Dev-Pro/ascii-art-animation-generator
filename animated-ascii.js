@@ -478,3 +478,13 @@
       if (p < 1) {
         alpha *= p;
         ch = SCRAMBLE[(Math.floor(t * 30 + cell.seed * 100)) % SCRAMBLE.length];
+      }
+
+      let x = offsetX + cell.c * cellW;
+      let y = offsetY + cell.r * cellH;
+      let glow = 0;
+
+      // Shoulders rise and fall a little with each breath.
+      // Breathing moves the whole lower body: the chest rises, widens slightly and settles,
+      // and the shoulders sway a touch from side to side.
+      const lower = smooth(0.45, 1, cell.body);
