@@ -38,3 +38,13 @@
   let grain = null;
   let startTime = performance.now();
   let debug = false;
+
+  // Mouse: raw position, a smoothed position that glides after it, and a 0..1
+  // "presence" that fades in and out so the effect never pops.
+  const mouse = { x: 0, y: 0, sx: 0, sy: 0, active: false, presence: 0 };
+  const gaze = { x: 0, y: 0 };
+  const ripples = [];
+  const dust = Array.from({ length: 90 }, () => ({
+    x: Math.random(), y: Math.random(), s: 0.2 + Math.random() * 0.8, p: Math.random() * 6.28,
+  }));
+
