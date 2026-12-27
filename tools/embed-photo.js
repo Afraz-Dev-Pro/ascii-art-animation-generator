@@ -28,3 +28,13 @@ const rawExt = path.extname(file).slice(1).toLowerCase();
 const mime = MIME_TYPES[rawExt] || `image/${rawExt || "png"}`;
 if (!MIME_TYPES[rawExt]) {
   console.warn(`Warning: .${rawExt || "(none)"} may not decode in all browsers. Prefer JPG, PNG, WebP, or GIF.`);
+}
+const base64 = fs.readFileSync(file).toString("base64");
+
+const root = path.join(__dirname, "..");
+const out = path.join(root, "my-portrait.js");
+
+// Extract the balanced {...} object literal assigned to window.PORTRAIT_SETTINGS.
+const readSettings = (f) => {
+  if (!fs.existsSync(f)) return null;
+  const text = fs.readFileSync(f, "utf8");
