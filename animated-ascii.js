@@ -348,3 +348,13 @@
 
       // Colour: the photo's own colour, a little more saturated, at the brightness of the tone.
       const grey = (R + G + B) / 3, sat = 1.35;
+      let r = grey + (R - grey) * sat, g = grey + (G - grey) * sat, b = grey + (B - grey) * sat;
+      const m = Math.max(r, g, b, 1);
+      const value = theme === "dark" ? 120 + ink * 135 : 110 - ink * 100;
+      r = clamp((r / m) * value, 0, 255) | 0; g = clamp((g / m) * value, 0, 255) | 0; b = clamp((b / m) * value, 0, 255) | 0;
+      cell.color = `rgb(${r},${g},${b})`;
+    }
+    // Film grain texture, made once.
+    grain = document.createElement("canvas");
+    grain.width = grain.height = 160;
+    const g = grain.getContext("2d");
