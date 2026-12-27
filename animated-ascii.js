@@ -388,3 +388,13 @@
   }
 
   // 0 = open, 1 = closed. Blinks every few seconds, sometimes twice.
+  function blinkAmount(t) {
+    const period = 4.2;
+    const n = Math.floor(t / period);
+    const local = t - n * period - hash(n, 3) * 1.5;
+    const one = (x) => (x > 0 && x < 0.22 ? Math.sin((x / 0.22) * Math.PI) : 0);
+    return Math.max(one(local), hash(n, 9) > 0.7 ? one(local - 0.3) : 0);
+  }
+
+  // ---------- Draw one frame ----------
+  function frame(now) {
