@@ -118,3 +118,13 @@ In `animated-ascii.js` you can also change:
   *Settings → Pages* and deploy from the main branch.
 
 ## Files
+
+| File | What it is |
+|---|---|
+| `index.html` | The page |
+| `style.css` | Layout, welcome screen and messages |
+| `animated-ascii.js` | Everything else: photo → characters, animation, interaction (commented) |
+| `portrait.js` | Default settings, no photo (safe to commit) |
+| `my-portrait.js` | *Created by you*: your photo + settings (git-ignored) |
+| `tools/embed-photo.js` | Bakes a photo into `my-portrait.js` |
+
