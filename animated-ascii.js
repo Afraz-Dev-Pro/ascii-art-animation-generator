@@ -558,3 +558,13 @@
       }
       ctx.fillText(ch, x, y);
       if (glow > 0.03) glowing.push(ch, x, y, glow * cell.fade);
+    }
+
+    // Light overlay for glowing characters: fades smoothly with the glow amount.
+    ctx.fillStyle = dark ? "#ffffff" : "#000000";
+    for (let i = 0; i < glowing.length; i += 4) {
+      ctx.globalAlpha = Math.min(1, glowing[i + 3] * 0.8);
+      ctx.fillText(glowing[i], glowing[i + 1], glowing[i + 2]);
+    }
+    ctx.globalAlpha = 1;
+
