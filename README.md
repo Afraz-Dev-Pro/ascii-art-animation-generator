@@ -128,3 +128,13 @@ In `animated-ascii.js` you can also change:
 | `my-portrait.js` | *Created by you*: your photo + settings (git-ignored) |
 | `tools/embed-photo.js` | Bakes a photo into `my-portrait.js` |
 
+## How it works
+
+1. The photo is drawn onto a tiny hidden canvas, one pixel per character.
+2. Each pixel's brightness (with a local-contrast boost) picks a bold character from
+   ` .:-~=+*?!7%8@0`: hair becomes light strokes, skin becomes solid `8 @ 0`. Each character
+   takes the photo's own colour, and a blurred copy on top makes it glow.
+3. The background (transparent, or white connected to the photo's edge) is removed, and the
+   characters near the edge fade out over ~60px so there's no visible border.
+4. Every frame, each character gets small offsets for breathing, hair, cursor and ripples; eye
+   characters are swapped to move the pupils and close the lids.
