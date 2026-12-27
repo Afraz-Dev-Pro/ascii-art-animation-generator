@@ -48,3 +48,13 @@ your photo into a file the page can load. It needs [Node.js](https://nodejs.org)
 > Your photo stays private even if you push this repo to GitHub.
 
 ## 3. Fine-tune it (optional)
+
+All settings live at the top of `my-portrait.js` (or `portrait.js`). Positions are fractions of
+the photo: `x` 0 = left edge → 1 = right edge, `y` 0 = top → 1 = bottom.
+Press **`D`** to see every setting drawn as green shapes over your photo.
+
+| Setting | What it does | Example |
+|---|---|---|
+| `eyes` | Eye centres and sizes, for blinking and gaze | set by pressing `C` |
+| `face` | Face oval; dark areas outside it are treated as hair | set by pressing `C` |
+| `wind` | Direction the hair blows: `x: 1` right, `x: -1` left, `y: -0.2` slightly up | `{ x: 1, y: -0.2 }` |
