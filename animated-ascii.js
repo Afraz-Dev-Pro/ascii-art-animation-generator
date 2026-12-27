@@ -128,3 +128,13 @@
     for (let c = 0; c < cols; c++) stack.push(c, 0, c, rows - 1);
     for (let r = 0; r < rows; r++) stack.push(0, r, cols - 1, r);
     while (stack.length) {
+      const r = stack.pop(), c = stack.pop();
+      if (c < 0 || r < 0 || c >= cols || r >= rows || bgMask[r * cols + c] || !isBackdrop(c, r)) continue;
+      bgMask[r * cols + c] = 1;
+      stack.push(c + 1, r, c - 1, r, c, r + 1, c, r - 1);
+    }
+    const bgAt = (c, r) => c < 0 || r < 0 || c >= cols || r >= rows ? r < rows : bgMask[r * cols + c];
+
+    const hand = settings.hand && settings.hand.length > 2 ? settings.hand : null;
+    const fingers = (settings.fingers || []).map((line) => line.map(([x, y]) => [x * cols, y * rows]));
+    // Distance from cell (c, r) to a finger line, plus position along it (0..1).
