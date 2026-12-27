@@ -378,3 +378,13 @@
           if (!cell) continue;
           const u = (c - cx) / rx, v = (r - cy) / ry;
           if (u * u + v * v <= 1) { cell.eye = { u, v }; list.push(cell); }
+        }
+      }
+      // Eyelid colour = skin just above the eye.
+      const lid = grid[Math.round(cy - ry - 1.5)]?.[Math.round(cx)] || list[0];
+      for (const cell of list) cell.eye.lid = lid;
+      return { cells: list, cx, cy, rx, ry };
+    });
+  }
+
+  // 0 = open, 1 = closed. Blinks every few seconds, sometimes twice.
