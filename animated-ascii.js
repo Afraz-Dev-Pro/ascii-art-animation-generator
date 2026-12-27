@@ -778,3 +778,13 @@
     const k = e.key.toLowerCase();
     if (k === "t") { theme = theme === "dark" ? "paper" : "dark"; localStorage.setItem("ascii-theme", theme); applyTheme(); }
     if (k === "s") {   // save the current frame
+      const dpr = canvas.width / Math.max(1, window.innerWidth);
+      const out = document.createElement("canvas");
+      out.width = Math.round(stage.w * dpr); out.height = Math.round(stage.h * dpr);
+      if (out.width <= 0 || out.height <= 0) return;
+      out.getContext("2d").drawImage(canvas, stage.x * dpr, stage.y * dpr, out.width, out.height, 0, 0, out.width, out.height);
+      const a = document.createElement("a");
+      a.download = "animated-ascii-portrait.png"; a.href = out.toDataURL("image/png"); a.click();
+    }
+    if (k === "r") startTime = performance.now();
+    if (k === "d") debug = !debug;
