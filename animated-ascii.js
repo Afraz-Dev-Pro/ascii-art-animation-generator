@@ -448,3 +448,13 @@
       spot.addColorStop(0, dark ? `rgba(255,255,255,${0.12 * pres})` : `rgba(255,255,255,${0.5 * pres})`);
       spot.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = spot;
+      ctx.fillRect(mx - R * 1.3, my - R * 1.3, R * 2.6, R * 2.6);
+    }
+
+    // Eyes follow the cursor (or wander when idle).
+    const eyeMidX = offsetX + (eyes.length ? eyes.reduce((s, e) => s + e.cx, 0) / eyes.length : 0) * cellW;
+    const eyeMidY = offsetY + (eyes.length ? eyes[0].cy : 0) * cellH;
+    const wanderX = Math.sin(t * 0.4) * 0.4, wanderY = Math.sin(t * 0.3) * 0.2;
+    const targetX = wanderX + (clamp((mx - eyeMidX) / 300, -1, 1) - wanderX) * pres;
+    const targetY = wanderY + (clamp((my - eyeMidY) / 300, -1, 1) - wanderY) * pres;
+    gaze.x += (targetX - gaze.x) * 0.08; gaze.y += (targetY - gaze.y) * 0.08;
