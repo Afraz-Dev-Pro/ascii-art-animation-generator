@@ -508,3 +508,13 @@
       if (cell.finger !== undefined && p >= 1) {
         if (cell.crease) { ch = ":"; alpha *= 0.5; }
         else {
+          if (cell.core) ch = "@";
+          const wave = (t * 0.7 - cell.finger * 0.18) % 2.5;         // each finger a little later
+          const glint = 1 - Math.abs(wave * 1.6 - cell.along) * 4;      // bright spot sliding along
+          glow = Math.max(glow, cell.core ? 0.25 : 0.1, glint > 0 ? glint * 0.9 : 0);
+        }
+      }
+
+      // Eyes: move pupils toward the gaze, close the lids when blinking.
+      if (cell.eye && p >= 1) {
+        const src = grid[cell.r - Math.round(gaze.y)]?.[cell.c - Math.round(gaze.x * 2)];
