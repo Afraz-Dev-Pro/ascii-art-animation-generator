@@ -408,3 +408,13 @@
 
     ctx.fillStyle = "#000";
     ctx.fillRect(0, 0, W, H);
+    ctx.save();
+    ctx.beginPath(); ctx.rect(S.x, S.y, S.w, S.h); ctx.clip();
+    ctx.fillStyle = dark ? "#050505" : "#f2f2f2";
+    ctx.fillRect(S.x, S.y, S.w, S.h);
+    if (!cells.length) { ctx.restore(); return; }
+
+    // Smooth mouse: glide toward the pointer, fade in/out.
+    mouse.sx += (mouse.x - mouse.sx) * 0.14;
+    mouse.sy += (mouse.y - mouse.sy) * 0.14;
+    mouse.presence += ((mouse.active ? 1 : 0) - mouse.presence) * 0.06;
