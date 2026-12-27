@@ -88,3 +88,13 @@ In `animated-ascii.js` you can also change:
 |---|---|
 | Move the mouse | Gentle ripples and a soft spotlight follow the cursor; the eyes follow you |
 | Click / tap | A ripple spreads through the portrait |
+| `C` | Set-up: click eyes and chin |
+| `D` | Show the photo and all settings as green shapes |
+| `T` | Switch between dark (colour on black) and paper (colour ink on white) |
+| `S` | Save the current frame as a PNG |
+| `R` | Replay the reveal |
+| Drop a photo | Load a different photo instantly |
+
+## What's alive
+
+- **Cinematic, borderless scene**: fills the window, fades in from black, starts close on the
