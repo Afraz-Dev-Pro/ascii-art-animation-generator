@@ -438,3 +438,13 @@
     ctx.translate(-fx, -fy);
 
     // Screen → portrait space (so the cursor lines up even while zoomed).
+    const toWorld = (sx, sy) => [(sx - fx - driftX) / zoom + fx, (sy - fy - driftY) / zoom + fy];
+    const [mx, my] = toWorld(mouse.sx, mouse.sy);
+    const R = mouseRadius / zoom, pres = mouse.presence;
+
+    // Soft spotlight under the cursor.
+    if (pres > 0.01) {
+      const spot = ctx.createRadialGradient(mx, my, 0, mx, my, R * 1.3);
+      spot.addColorStop(0, dark ? `rgba(255,255,255,${0.12 * pres})` : `rgba(255,255,255,${0.5 * pres})`);
+      spot.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = spot;
