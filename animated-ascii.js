@@ -158,3 +158,13 @@
     const fcx = face.x * cols, fcy = face.y * rows;
     cells = []; grid = Array.from({ length: rows }, () => new Array(cols).fill(null));
 
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const i = (r * cols + c) * 4;
+        // Skip the background, and trim one cell off its edge to remove halos.
+        if (bgAt(c, r) || bgAt(c - 1, r) || bgAt(c + 1, r) || bgAt(c, r - 1) || bgAt(c, r + 1)) continue;
+        const R = px[i], G = px[i + 1], B = px[i + 2];
+        // Brightness, with local contrast boosted so hair strands and features pop.
+        const base = lumAt(c, r);
+        const detail = base - localMean(c, r);
+        const inHand = hand && pointInPoly(c / cols, r / rows, hand);
