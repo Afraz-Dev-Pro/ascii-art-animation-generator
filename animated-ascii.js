@@ -118,3 +118,13 @@
     // Background = transparent pixels, plus near-white pixels connected to the
     // photo's border (flood fill), so plain white backdrops disappear too.
     const isBackdrop = (c, r) => {
+      const j = (r * cols + c) * 4;
+      if (px[j + 3] < 200) return true;
+      const sat = Math.max(px[j], px[j + 1], px[j + 2]) - Math.min(px[j], px[j + 1], px[j + 2]);
+      return lumAt(c, r) > 0.8 && sat < 30;
+    };
+    const bgMask = new Uint8Array(cols * rows);
+    const stack = [];
+    for (let c = 0; c < cols; c++) stack.push(c, 0, c, rows - 1);
+    for (let r = 0; r < rows; r++) stack.push(0, r, cols - 1, r);
+    while (stack.length) {
