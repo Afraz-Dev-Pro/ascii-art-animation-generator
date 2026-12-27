@@ -598,3 +598,13 @@
   }
 
   // Faint drifting ASCII "fog" behind the portrait, brighter inside a beam of light.
+  function drawBackdrop(t, motion, dark) {
+    const S = stage;
+    ctx.font = `${bg.h * 0.95}px ${FONT}`;
+    ctx.textBaseline = "top";
+    ctx.fillStyle = dark ? "rgb(200,200,200)" : "rgb(90,90,90)";
+    const tm = t * motion;
+    const fade = smooth(0, 1.5, t);
+    for (let r = 0; r < bg.rows; r++) {
+      for (let c = 0; c < bg.cols; c++) {
+        if (bg.skip[r * bg.cols + c]) continue;
