@@ -138,3 +138,13 @@
     const hand = settings.hand && settings.hand.length > 2 ? settings.hand : null;
     const fingers = (settings.fingers || []).map((line) => line.map(([x, y]) => [x * cols, y * rows]));
     // Distance from cell (c, r) to a finger line, plus position along it (0..1).
+    const distToLine = (c, r, pts) => {
+      if (pts.length < 2) return [1e9, 0];
+      let best = 1e9, bestU = 0, total = 0, run = 0;
+      for (let i = 1; i < pts.length; i++) total += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+      for (let i = 1; i < pts.length; i++) {
+        const [ax, ay] = pts[i - 1], [bx, by] = pts[i];
+        const dx = bx - ax, dy = by - ay, len2 = dx * dx + dy * dy, len = Math.sqrt(len2);
+        if (len2 === 0) continue;
+        const k = clamp(((c - ax) * dx + (r - ay) * dy) / len2, 0, 1);
+        const d = Math.hypot((ax + dx * k - c) * CHAR_ASPECT, ay + dy * k - r);
