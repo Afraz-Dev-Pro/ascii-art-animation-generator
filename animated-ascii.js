@@ -98,3 +98,13 @@
     octx.imageSmoothingQuality = "high";
     octx.drawImage(image, 0, 0, cols, rows);
     let px;
+    try {
+      px = octx.getImageData(0, 0, cols, rows).data;
+    } catch {
+      cells = []; grid = []; eyes = [];
+      showToast("Could not read image pixels (blocked by browser security). Run <code>node tools/embed-photo.js &lt;photo&gt;</code> or choose/drop the photo on this page.");
+      return false;
+    }
+    const lumAt = (c, r) => {
+      const j = (clamp(r, 0, rows - 1) * cols + clamp(c, 0, cols - 1)) * 4;
+      return (0.299 * px[j] + 0.587 * px[j + 1] + 0.114 * px[j + 2]) / 255;
