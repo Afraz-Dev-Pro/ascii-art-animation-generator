@@ -728,3 +728,13 @@
   let calib = null;
   const CALIB_STEPS = ["the centre of the eye on the <b>left</b> of the screen",
                        "the centre of the eye on the <b>right</b> of the screen",
+                       "the <b>bottom of the chin</b>"];
+  function startCalib() {
+    if (!image) return;
+    calib = { pts: [] };
+    startTime = performance.now() - 60000;   // skip the intro so the camera stands still
+    showToast(`Set-up 1/3: click ${CALIB_STEPS[0]}. <i>(Esc to cancel)</i>`);
+  }
+  function calibClick(x, y) {
+    // The camera is still during set-up, so screen → photo is a simple mapping.
+    calib.pts.push([(x - offsetX) / (cols * cellW), (y - offsetY) / (rows * cellH)]);
