@@ -648,3 +648,13 @@
     ctx.filter = "blur(5px)";
     ctx.drawImage(bloom, 0, 0, W, H);
     ctx.restore();
+  }
+
+  // Finishing touches over the whole frame: vignette, film grain, fade from black.
+  function drawLens(t, dark) {
+    const S = stage, cx = S.x + S.w / 2, cy = S.y + S.h / 2;
+    const vig = ctx.createRadialGradient(cx, cy, S.h * 0.45, cx, cy, S.w * 0.66);
+    vig.addColorStop(0, "rgba(0,0,0,0)");
+    vig.addColorStop(1, dark ? "rgba(0,0,0,0.6)" : "rgba(0,0,0,0.25)");
+    ctx.fillStyle = vig;
+    ctx.fillRect(S.x, S.y, S.w, S.h);
