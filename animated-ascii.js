@@ -308,3 +308,13 @@
         let m = 0, sx = 0, sy = 0, sxx = 0, syy = 0, sxy = 0;
         for (let y = (r - 1) * SUB; y < (r + 2) * SUB; y++) for (let x = (c - 1) * SUB; x < (c + 2) * SUB; x++) {
           if (x < 0 || y < 0 || x >= w || y >= h || !dark[y * w + x]) continue;
+          const X = x * CHAR_ASPECT, Y = y;   // undo the narrow character shape
+          m++; sx += X; sy += Y; sxx += X * X; syy += Y * Y; sxy += X * Y;
+        }
+        const mx = sx / m, my = sy / m;
+        const cxx = sxx / m - mx * mx, cyy = syy / m - my * my, cxy = sxy / m - mx * my;
+        const angle = 0.5 * Math.atan2(2 * cxy, cxx - cyy);           // strand direction
+        const spread = Math.sqrt((cxx - cyy) ** 2 + 4 * cxy * cxy) / (cxx + cyy + 1e-6);
+        let ch = "~";
+        if (spread > 0.35) {
+          const a = ((angle % Math.PI) + Math.PI) % Math.PI;          // 0..π, y points down
