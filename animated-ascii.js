@@ -218,3 +218,13 @@
     for (let r = 0; r < bg.rows; r++) for (let c = 0; c < bg.cols; c++) {
       const gc = Math.floor((stage.x + (c + 0.5) * bg.w - offsetX) / cellW);
       const gr = Math.floor((stage.y + (r + 0.5) * bg.h - offsetY) / cellH);
+      if (grid[gr] && grid[gr][gc]) bg.skip[r * bg.cols + c] = 1;
+    }
+
+    if (!cells.length) {
+      eyes = []; applyTheme();
+      showToast("No portrait foreground found — if your photo is very bright or mostly white, try one with a darker background or higher contrast.");
+      return false;
+    }
+
+    // Stretch the tones so the darkest 3% and brightest 3% use the full ramp.
