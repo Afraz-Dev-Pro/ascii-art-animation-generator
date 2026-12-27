@@ -658,3 +658,13 @@
     vig.addColorStop(1, dark ? "rgba(0,0,0,0.6)" : "rgba(0,0,0,0.25)");
     ctx.fillStyle = vig;
     ctx.fillRect(S.x, S.y, S.w, S.h);
+
+    if (grain) {
+      ctx.save();
+      ctx.globalAlpha = dark ? 0.05 : 0.06;
+      ctx.globalCompositeOperation = "overlay";
+      ctx.translate(Math.random() * 160, Math.random() * 160);
+      ctx.fillStyle = grain;
+      ctx.fillRect(S.x - 160, S.y - 160, S.w + 160, S.h + 160);
+      ctx.restore();
+    }
