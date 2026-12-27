@@ -68,3 +68,5 @@ fs.writeFileSync(
   `// This file is in .gitignore. Remove it from there only if you WANT your photo public.\n` +
   `window.PORTRAIT_SETTINGS = ${settings};\n\n` +
   `window.PORTRAIT_SRC = "data:${mime};base64,${base64}";\n`
+);
+console.log(`Wrote my-portrait.js (${Math.round(fs.statSync(out).size / 1024)} KB)`);
