@@ -108,3 +108,13 @@ In `animated-ascii.js` you can also change:
 - **Blinking** and **eyes that follow** your cursor
 - **Fingers**: each finger gets a bright core, a dark gap from its neighbour and a glint
 - **Shimmer**, dust, cursor ripples and click ripples; respects "reduce motion"
+
+## Share your portrait
+
+- **Privately:** zip the folder (including `my-portrait.js`) and send it. The receiver just
+  double-clicks `index.html`.
+- **As a public web page (GitHub Pages):** only if you're happy for your photo to be public,
+  delete the `my-portrait.js` line from `.gitignore`, commit it, push to GitHub, then go to
+  *Settings → Pages* and deploy from the main branch.
+
+## Files
