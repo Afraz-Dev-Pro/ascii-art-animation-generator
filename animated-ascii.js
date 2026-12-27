@@ -258,3 +258,13 @@
       const f = smooth(0, FEATHER, dist[k.r * cols + k.c]);
       k.fade = f;
       if (k.hair) {
+        const loose = f < 0.9;
+        const active = hash(k.strand, 4) > 0.75 || (loose && hash(k.strand, 5) > 0.4);
+        k.sAmp = active ? (0.6 + hash(k.strand, 3) * 0.9) * (0.3 + 0.7 * k.windSide) : 0.08;
+      }
+    }
+
+    addFlyaways();
+    applyTheme();
+    buildEyes();
+    return true;
