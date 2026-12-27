@@ -628,3 +628,13 @@
     for (const d of dust) {
       const x = S.x + ((d.x + t * 0.004 * d.s) % 1) * S.w;
       const rawY = (d.y - t * 0.006 * d.s) % 1;
+      const y = S.y + (rawY < 0 ? rawY + 1 : rawY) * S.h + Math.sin(t * 0.5 + d.p) * 8;
+      ctx.fillRect(x, y, d.s * 1.8, d.s * 1.8);
+    }
+  }
+
+  // Glow: a blurred copy of the frame added on top, so the white characters bloom
+  // like a bright screen. Done at low resolution so it stays fast.
+  const bloom = document.createElement("canvas");
+  const bctx = bloom.getContext("2d");
+  function drawBloom(W, H) {
