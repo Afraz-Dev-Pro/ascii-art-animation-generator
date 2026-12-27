@@ -688,3 +688,13 @@
       if (!image && welcome) welcome.hidden = false;
       if (onDone) onDone(false);
     };
+    img.src = src;
+  }
+
+  // ---------- Choosing a photo in the browser ----------
+  // Nothing is uploaded anywhere: the photo is read and drawn right here on your computer.
+  const welcome = document.getElementById("welcome");
+  const toast = document.getElementById("toast");
+  const showToast = (html) => { toast.innerHTML = html; toast.hidden = !html; };
+  const IMAGE_EXT = /\.(png|jpe?g|gif|webp|bmp|svg|avif|ico)$/i;
+
