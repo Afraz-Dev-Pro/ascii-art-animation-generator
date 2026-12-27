@@ -368,3 +368,13 @@
   }
 
   // Collect the cells inside each eye so we can blink and move the pupils.
+  function buildEyes() {
+    eyes = (settings.eyes || []).map((e) => {
+      const cx = e.x * cols, cy = e.y * rows, rx = Math.max((e.w * cols) / 2, 0.5), ry = Math.max((e.h * rows) / 2, 1.5);
+      const list = [];
+      for (let r = Math.floor(cy - ry); r <= Math.ceil(cy + ry); r++) {
+        for (let c = Math.floor(cx - rx); c <= Math.ceil(cx + rx); c++) {
+          const cell = grid[r] && grid[r][c];
+          if (!cell) continue;
+          const u = (c - cx) / rx, v = (r - cy) / ry;
+          if (u * u + v * v <= 1) { cell.eye = { u, v }; list.push(cell); }
