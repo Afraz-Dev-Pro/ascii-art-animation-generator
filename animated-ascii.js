@@ -668,3 +668,13 @@
       ctx.fillRect(S.x - 160, S.y - 160, S.w + 160, S.h + 160);
       ctx.restore();
     }
+
+    const fadeIn = 1 - smooth(0, 1.2, t);
+    if (fadeIn > 0) { ctx.fillStyle = `rgba(0,0,0,${fadeIn})`; ctx.fillRect(S.x, S.y, S.w, S.h); }
+  }
+
+  // ---------- Loading photos ----------
+  function load(src, newSettings, onDone) {
+    const img = new Image();
+    img.onload = () => {
+      image = img;
