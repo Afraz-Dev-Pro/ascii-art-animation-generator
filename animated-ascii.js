@@ -458,3 +458,13 @@
     const targetX = wanderX + (clamp((mx - eyeMidX) / 300, -1, 1) - wanderX) * pres;
     const targetY = wanderY + (clamp((my - eyeMidY) / 300, -1, 1) - wanderY) * pres;
     gaze.x += (targetX - gaze.x) * 0.08; gaze.y += (targetY - gaze.y) * 0.08;
+    const blink = blinkAmount(t);
+    const wind = settings.wind || { x: 1, y: 0 };
+    const chestX = offsetX + cols * cellW * 0.5;
+
+    for (let i = ripples.length - 1; i >= 0; i--) if (t - ripples[i].t > 2.5) ripples.splice(i, 1);
+    const rippleWorld = ripples.map((rp) => { const [x, y] = toWorld(rp.x, rp.y); return { x, y, age: t - rp.t }; });
+
+    ctx.font = `bold ${cellH * 1.1}px ${FONT}`;
+    ctx.textBaseline = "top";
+    let lastStyle = "";
