@@ -398,3 +398,13 @@
 
   // ---------- Draw one frame ----------
   function frame(now) {
+    requestAnimationFrame(frame);
+    const W = window.innerWidth, H = window.innerHeight;
+    if (W <= 0 || H <= 0) return;
+    const t = (now - startTime) / 1000;
+    const motion = calib && !calib.done ? 0 : reduceMotion ? 0.2 : 1;   // hold still during set-up
+    const dark = theme === "dark";
+    const S = stage;
+
+    ctx.fillStyle = "#000";
+    ctx.fillRect(0, 0, W, H);
