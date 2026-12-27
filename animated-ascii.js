@@ -718,3 +718,13 @@
       });
     };
     reader.readAsDataURL(file);
+  }
+  window.addEventListener("dragover", (e) => e.preventDefault());
+  window.addEventListener("drop", (e) => { e.preventDefault(); loadFile(e.dataTransfer.files[0]); });
+  const picker = document.getElementById("picker");
+  if (picker) picker.addEventListener("change", () => { loadFile(picker.files[0]); picker.value = ""; });
+
+  // ---------- Set-up mode (press C): click left eye, right eye, chin ----------
+  let calib = null;
+  const CALIB_STEPS = ["the centre of the eye on the <b>left</b> of the screen",
+                       "the centre of the eye on the <b>right</b> of the screen",
