@@ -588,3 +588,13 @@
         settings.hand.forEach(([hx, hy], i) => ctx[i ? "lineTo" : "moveTo"](offsetX + hx * cols * cellW, offsetY + hy * rows * cellH));
         ctx.closePath();
       }
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    if (dark) drawBloom(W, H);
+    drawLens(t, dark);
+    ctx.restore();
+  }
+
+  // Faint drifting ASCII "fog" behind the portrait, brighter inside a beam of light.
