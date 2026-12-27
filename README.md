@@ -68,3 +68,13 @@ Leave them as `[]` if you don't need them.
 
 In `animated-ascii.js` you can also change:
 
+| Constant | Default | Effect |
+|---|---|---|
+| `CHAR_SIZE` | `9.5` | Character height in px. Lower = more detail, higher = chunkier |
+| `RAMP` | `" .:-~=+*?!7%8@0"` | Characters from lightest to densest |
+| `REVEAL_SECONDS` | `3.4` | Length of the opening reveal |
+
+## Tips for the best result
+
+- **Background:** a plain white/light backdrop or a cut-out PNG with transparency works best.
+  The background is removed automatically, and loose flyaway hairs over it are kept as faint strokes.
