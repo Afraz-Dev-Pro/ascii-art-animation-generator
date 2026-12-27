@@ -8,3 +8,13 @@ server, and **your photo never leaves your computer**.
 
 > ### 👤 Author & Maintainer: **Afraz Ahamed**
 >
+> [![GitHub](https://img.shields.io/badge/GitHub-Afraz--Dev--Pro-181717?style=for-the-badge&logo=github)](https://github.com/Afraz-Dev-Pro)
+> [![LinkedIn](https://img.shields.io/badge/LinkedIn-Afraz%20Ahamed-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/afraz-ahamed-94601442b/)
+>
+> * **GitHub:** [https://github.com/Afraz-Dev-Pro](https://github.com/Afraz-Dev-Pro)
+> * **LinkedIn:** [https://www.linkedin.com/in/afraz-ahamed-94601442b/](https://www.linkedin.com/in/afraz-ahamed-94601442b/)
+
+*Based on the original project by [@aiwithaarzoo](https://github.com/aiwithaarzoo/animated-ASCII-portrait).*
+
+---
+
