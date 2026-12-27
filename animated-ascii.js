@@ -498,3 +498,13 @@
         const w = cell.hair * motion * cell.sAmp;
         const sp = cell.sSpeed, ph = cell.sPhase;
         const gust = Math.pow(0.5 + 0.5 * Math.sin(t * sp + ph - cell.r * 0.09), 2);   // 0..1
+        const flutter = Math.sin(t * sp * 3.1 + cell.r * 0.35 + ph * 2) * 0.25;
+        x += (wind.x * gust * 2.4 + flutter) * w * cellW;
+        y += (wind.y * gust * 2.4) * w * cellH * 0.6;
+      }
+
+      // Fingers: a dark gap between them, a brighter core, and a glint that runs
+      // from knuckle to fingertip, one finger after another.
+      if (cell.finger !== undefined && p >= 1) {
+        if (cell.crease) { ch = ":"; alpha *= 0.5; }
+        else {
