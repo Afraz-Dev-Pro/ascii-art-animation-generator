@@ -528,3 +528,13 @@
       if (pres > 0.01) {
         const dx = x - mx, dy = y - my, d2 = dx * dx + dy * dy;
         if (d2 < R * R) {
+          const d = Math.sqrt(d2) || 1;
+          const f = Math.pow(1 - d2 / (R * R), 2) * pres;        // fades out toward the edge
+          const wave = Math.sin(d * 0.09 - t * 6);               // rings moving outward
+          const push = wave * f * 4.5 * motion;                  // small, subtle movement
+          x += (dx / d) * push; y += (dy / d) * push;
+          glow = Math.max(0, wave) * f * 0.6;                   // crests catch the light
+        }
+      }
+
+      // Click ripples: an expanding ring that lifts and lights the characters.
