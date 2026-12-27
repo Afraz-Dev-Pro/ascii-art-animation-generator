@@ -278,3 +278,13 @@
     const SUB = 4, w = cols * SUB, h = rows * SUB;
     const hi = document.createElement("canvas");
     hi.width = w; hi.height = h;
+    const hctx = hi.getContext("2d", { willReadFrequently: true });
+    hctx.drawImage(image, 0, 0, w, h);
+    const d = hctx.getImageData(0, 0, w, h).data;
+    const dark = new Uint8Array(w * h);
+    for (let i = 0; i < w * h; i++) {
+      const j = i * 4;
+      if (d[j + 3] < 128) continue;
+      if ((0.299 * d[j] + 0.587 * d[j + 1] + 0.114 * d[j + 2]) / 255 < 0.8) dark[i] = 1;
+    }
+    const face = settings.face || { x: 0.5 };
