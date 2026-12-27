@@ -38,3 +38,13 @@ your photo into a file the page can load. It needs [Node.js](https://nodejs.org)
    ```bash
    node tools/embed-photo.js my-photo.jpg
    ```
+   This creates **`my-portrait.js`** (your photo + settings).
+3. Open `index.html`, press **`C`** and click your eyes and chin. The page shows a block of
+   `eyes: … face: …` settings (it's also copied to your clipboard).
+4. Open `my-portrait.js` in any text editor and replace the `eyes` and `face` lines at the top
+   with that block. Save and reload the page.
+
+> 🔒 `my-portrait.js` and photo files are listed in `.gitignore`, so they are **never committed**.
+> Your photo stays private even if you push this repo to GitHub.
+
+## 3. Fine-tune it (optional)
