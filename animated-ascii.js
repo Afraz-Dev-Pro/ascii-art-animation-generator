@@ -738,3 +738,13 @@
   function calibClick(x, y) {
     // The camera is still during set-up, so screen → photo is a simple mapping.
     calib.pts.push([(x - offsetX) / (cols * cellW), (y - offsetY) / (rows * cellH)]);
+    const n = calib.pts.length;
+    if (n < 3) { showToast(`Set-up ${n + 1}/3: click ${CALIB_STEPS[n]}.`); return; }
+    const [[lx, ly], [rx, ry], [, chinY]] = calib.pts;
+    const dx = Math.abs(rx - lx), eyeY = (ly + ry) / 2, aspect = image.width / image.height;
+    const r3 = (v) => Math.round(v * 1000) / 1000;
+    const ew = r3(dx * 0.45), eh = r3(dx * 0.45 * aspect * 0.42);
+    const eyesSet = [{ x: r3(lx), y: r3(ly), w: ew, h: eh }, { x: r3(rx), y: r3(ry), w: ew, h: eh }];
+    const faceSet = { x: r3((lx + rx) / 2), y: r3(eyeY + (chinY - eyeY) * 0.25), w: r3(dx), h: r3((chinY - eyeY) * 0.83) };
+    settings = Object.assign({}, settings, { eyes: eyesSet, face: faceSet });
+    calib = null;
