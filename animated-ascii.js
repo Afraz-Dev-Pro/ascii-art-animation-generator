@@ -198,3 +198,13 @@
           // Split hair into thin strands that follow the hair's gentle curve.
           // Every strand gets its own speed, swing and timing so they move independently.
           const strand = Math.floor((c + Math.sin(r * 0.08) * 2.5) / 1.5);
+          cell.sPhase = hash(strand, 1) * 6.283;
+          cell.sSpeed = 0.6 + hash(strand, 2) * 0.8;
+          // Only some strands catch the wind: about 1 in 4, plus loose strands at the outer
+          // edge on the windward side. The rest stay almost still, like real hair.
+          // (worked out below, once we know which cells are at the edge)
+          cell.strand = strand;
+          cell.windSide = smooth(face.x - 0.05, face.x + 0.3, c / cols);   // 0 = sheltered side
+        }
+        cells.push(cell);
+        grid[r][c] = cell;
