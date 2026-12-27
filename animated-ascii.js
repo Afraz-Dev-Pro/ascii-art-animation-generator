@@ -178,3 +178,13 @@
         cell.hair = fd > 1 && lum < 0.33 && !onBody ? clamp((fd - 1) * 1.4, 0, 1) * smooth(fcy - face.h * rows, rows * 0.7, r) : 0;
         cell.body = r / rows;   // 0 at the top → 1 at the bottom (used for breathing)
         // Reveal from the face outwards, with a little randomness.
+        cell.delay = 0.4 + clamp(fd / 3.2, 0, 1) * (REVEAL_SECONDS - 1.2) + hash(c, r) * 0.6;
+        cell.seed = hash(r, c, 7);
+        if (inHand && fingers.length) {
+          // Find the nearest finger line (distance in character heights) and how far along it we are.
+          let d1 = 1e9, d2 = 1e9, best = -1, along = 0;
+          fingers.forEach((line, fi) => {
+            const [d, u] = distToLine(c, r, line);
+            if (d < d1) { d2 = d1; d1 = d; best = fi; along = u; } else if (d < d2) d2 = d;
+          });
+          if (d1 < 2.2) {
