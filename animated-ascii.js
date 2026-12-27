@@ -28,3 +28,13 @@
   let settings = window.PORTRAIT_SETTINGS || {};
   let theme = localStorage.getItem("ascii-theme") || "dark"; // "dark" | "paper"
   let image = null;
+  let cells = [];        // every visible character of the portrait
+  let grid = [];         // grid[row][col] -> cell or null
+  let eyes = [];
+  let cols = 0, rows = 0, cellW = 0, cellH = 0, offsetX = 0, offsetY = 0;
+  let stage = { x: 0, y: 0, w: 0, h: 0 };   // the scene area (the whole window)
+  let bg = { cols: 0, rows: 0, w: 0, h: 0, skip: null };
+  let mouseRadius = 180;
+  let grain = null;
+  let startTime = performance.now();
+  let debug = false;
