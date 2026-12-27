@@ -298,3 +298,13 @@
         if (touching) continue;
         // How much of this spot is hair, and the average hair colour.
         let n = 0, R = 0, G = 0, B = 0;
+        for (let y = r * SUB; y < (r + 1) * SUB; y++) for (let x = c * SUB; x < (c + 1) * SUB; x++) {
+          const i = y * w + x;
+          if (dark[i]) { n++; R += d[i * 4]; G += d[i * 4 + 1]; B += d[i * 4 + 2]; }
+        }
+        const cover = n / (SUB * SUB);
+        if (cover < 0.06 || cover > 0.55) continue;   // thin strands only, not solid hair
+        // Direction of the strand: spread of dark samples in a 3×3-character window.
+        let m = 0, sx = 0, sy = 0, sxx = 0, syy = 0, sxy = 0;
+        for (let y = (r - 1) * SUB; y < (r + 2) * SUB; y++) for (let x = (c - 1) * SUB; x < (c + 2) * SUB; x++) {
+          if (x < 0 || y < 0 || x >= w || y >= h || !dark[y * w + x]) continue;
