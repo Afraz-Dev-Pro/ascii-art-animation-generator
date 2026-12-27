@@ -168,3 +168,13 @@
         const base = lumAt(c, r);
         const detail = base - localMean(c, r);
         const inHand = hand && pointInPoly(c / cols, r / rows, hand);
+        const lum = clamp(base + detail * 1.6, 0, 1);
+
+        const cell = { c, r, R, G, B, lum };
+        if (inHand) cell.hand = true;
+        // Face oval distance (1 = on the edge). Hair = darker cells outside the face.
+        const fd = Math.hypot((c - fcx) / (face.w * cols), (r - fcy) / (face.h * rows));
+        const onBody = (settings.body || []).some((poly) => pointInPoly(c / cols, r / rows, poly));
+        cell.hair = fd > 1 && lum < 0.33 && !onBody ? clamp((fd - 1) * 1.4, 0, 1) * smooth(fcy - face.h * rows, rows * 0.7, r) : 0;
+        cell.body = r / rows;   // 0 at the top → 1 at the bottom (used for breathing)
+        // Reveal from the face outwards, with a little randomness.
