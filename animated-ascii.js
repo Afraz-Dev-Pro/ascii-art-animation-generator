@@ -188,3 +188,13 @@
             if (d < d1) { d2 = d1; d1 = d; best = fi; along = u; } else if (d < d2) d2 = d;
           });
           if (d1 < 2.2) {
+            cell.finger = best;                 // which finger (0 = index)
+            cell.along = along;                 // 0 at the knuckle → 1 at the tip
+            cell.crease = d2 - d1 < 0.6;        // halfway between two fingers = the gap
+            cell.core = d1 < 0.7;               // the middle of the finger
+          }
+        }
+        if (cell.hair) {
+          // Split hair into thin strands that follow the hair's gentle curve.
+          // Every strand gets its own speed, swing and timing so they move independently.
+          const strand = Math.floor((c + Math.sin(r * 0.08) * 2.5) / 1.5);
