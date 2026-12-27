@@ -468,3 +468,13 @@
     ctx.font = `bold ${cellH * 1.1}px ${FONT}`;
     ctx.textBaseline = "top";
     let lastStyle = "";
+    const glowing = [];   // characters to re-draw with a light overlay
+
+    for (const cell of cells) {
+      // Reveal: characters scramble, then settle into place.
+      const p = (t - cell.delay) / 0.7;
+      if (p <= 0) continue;
+      let ch = cell.ch, color = cell.color, alpha = cell.fade;
+      if (p < 1) {
+        alpha *= p;
+        ch = SCRAMBLE[(Math.floor(t * 30 + cell.seed * 100)) % SCRAMBLE.length];
