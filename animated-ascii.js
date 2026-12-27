@@ -78,3 +78,13 @@
     stage = { x: 0, y: 0, w: W, h: H };
     if (!image) return true;
 
+    // The scene fills the whole window: no bars or frame, the backdrop runs edge to edge.
+    stage = { x: 0, y: 0, w: W, h: H };
+
+    // Portrait fills the frame height and runs off the bottom edge, like a film close-up.
+    const imgAspect = (image.width || 1) / (image.height || 1);
+    const portraitH = W >= H ? stage.h * (imgAspect > 1 ? 1.0 : 1.1) : Math.min(stage.h * 0.9, (stage.w * 0.96) / imgAspect);
+    rows = clamp(Math.round(portraitH / CHAR_SIZE), 40, 130);   // chunky but detailed characters
+    cols = Math.max(1, Math.round((rows * imgAspect) / CHAR_ASPECT));
+    cellH = portraitH / rows; cellW = cellH * CHAR_ASPECT;
+    offsetX = stage.x + (stage.w - cols * cellW) / 2;
