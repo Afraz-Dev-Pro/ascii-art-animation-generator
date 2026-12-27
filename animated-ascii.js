@@ -538,3 +538,13 @@
       }
 
       // Click ripples: an expanding ring that lifts and lights the characters.
+      for (const rp of rippleWorld) {
+        const radius = rp.age * 420;
+        const rdx = x - rp.x, rdy = y - rp.y, rd = Math.hypot(rdx, rdy);
+        const band = 1 - Math.abs(rd - radius) / 50;
+        if (band > 0) {
+          const k = band * band * (1 - rp.age / 2.5);
+          x += (rdx / (rd || 1)) * k * 10; y += (rdy / (rd || 1)) * k * 10;
+          glow = Math.max(glow, k);
+        }
+      }
