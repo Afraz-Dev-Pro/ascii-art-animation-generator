@@ -148,3 +148,13 @@
         if (len2 === 0) continue;
         const k = clamp(((c - ax) * dx + (r - ay) * dy) / len2, 0, 1);
         const d = Math.hypot((ax + dx * k - c) * CHAR_ASPECT, ay + dy * k - r);
+        if (d < best) { best = d; bestU = (run + k * len) / (total || 1); }
+        run += len;
+      }
+      return [best, bestU];
+    };
+
+    const face = settings.face || { x: 0.5, y: 0.35, w: 0.22, h: 0.28 };
+    const fcx = face.x * cols, fcy = face.y * rows;
+    cells = []; grid = Array.from({ length: rows }, () => new Array(cols).fill(null));
+
