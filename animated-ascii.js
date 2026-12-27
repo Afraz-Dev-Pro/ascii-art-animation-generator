@@ -518,3 +518,13 @@
       // Eyes: move pupils toward the gaze, close the lids when blinking.
       if (cell.eye && p >= 1) {
         const src = grid[cell.r - Math.round(gaze.y)]?.[cell.c - Math.round(gaze.x * 2)];
+        if (src && src.eye && Math.abs(cell.eye.u) < 0.85) { ch = src.ch; color = src.color; }
+        const lidLine = -1 + 2.2 * blink;   // lid moves from top (-1) to bottom
+        if (cell.eye.v < lidLine - 0.35) { ch = cell.eye.lid.ch; color = cell.eye.lid.color; }
+        else if (cell.eye.v < lidLine + 0.35 && blink > 0.05) { ch = "-"; color = dark ? "#2a2a2a" : "#111"; }
+      }
+
+      // Cursor: soft water-like ripples that keep rolling outward from the pointer.
+      if (pres > 0.01) {
+        const dx = x - mx, dy = y - my, d2 = dx * dx + dy * dy;
+        if (d2 < R * R) {
