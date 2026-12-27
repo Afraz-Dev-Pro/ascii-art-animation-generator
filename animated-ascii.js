@@ -288,3 +288,13 @@
       if ((0.299 * d[j] + 0.587 * d[j + 1] + 0.114 * d[j + 2]) / 255 < 0.8) dark[i] = 1;
     }
     const face = settings.face || { x: 0.5 };
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        if (grid[r][c]) continue;   // already a normal character
+        // Skip spots touching the hair's solid edge, otherwise the edge itself would be traced
+        // as an outline. Real flyaways reach further out than that.
+        let touching = false;
+        for (let y = r - 1; y <= r + 1 && !touching; y++) for (let x = c - 1; x <= c + 1; x++) if (grid[y]?.[x]) { touching = true; break; }
+        if (touching) continue;
+        // How much of this spot is hair, and the average hair colour.
+        let n = 0, R = 0, G = 0, B = 0;
