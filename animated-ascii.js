@@ -638,3 +638,13 @@
   const bloom = document.createElement("canvas");
   const bctx = bloom.getContext("2d");
   function drawBloom(W, H) {
+    const bw = Math.ceil(W / 3), bh = Math.ceil(H / 3);
+    if (bw <= 0 || bh <= 0) return;
+    if (bloom.width !== bw || bloom.height !== bh) { bloom.width = bw; bloom.height = bh; }
+    bctx.drawImage(canvas, 0, 0, bloom.width, bloom.height);
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    ctx.globalAlpha = 0.6;
+    ctx.filter = "blur(5px)";
+    ctx.drawImage(bloom, 0, 0, W, H);
+    ctx.restore();
