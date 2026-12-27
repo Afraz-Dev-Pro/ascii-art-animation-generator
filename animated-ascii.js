@@ -798,3 +798,5 @@
   build();   // size the canvas right away, even before a photo is chosen
   if (window.PORTRAIT_SRC) load(window.PORTRAIT_SRC);
   else if (welcome) welcome.hidden = false;   // no photo yet: show the "choose a photo" screen
+  requestAnimationFrame(frame);
+})();
