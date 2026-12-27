@@ -68,3 +68,13 @@
   };
 
   // ---------- Layout: the portrait framed inside the window ----------
+  function build() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = window.innerWidth, H = window.innerHeight;
+    if (W <= 0 || H <= 0) { stage = { x: 0, y: 0, w: 0, h: 0 }; return false; }
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    canvas.style.width = W + "px"; canvas.style.height = H + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    stage = { x: 0, y: 0, w: W, h: H };
+    if (!image) return true;
+
