@@ -248,3 +248,13 @@
       }
     }
     for (let q = 0; q < queue.length; q++) {
+      const i = queue[q], c = i % cols, r = (i / cols) | 0, d = dist[i] + 1;
+      if (d >= FEATHER) continue;
+      for (const j of [c > 0 ? i - 1 : -1, c < cols - 1 ? i + 1 : -1, r > 0 ? i - cols : -1, r < rows - 1 ? i + cols : -1]) {
+        if (j >= 0 && dist[j] > d) { dist[j] = d; queue.push(j); }
+      }
+    }
+    for (const k of cells) {
+      const f = smooth(0, FEATHER, dist[k.r * cols + k.c]);
+      k.fade = f;
+      if (k.hair) {
