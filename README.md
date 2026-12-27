@@ -98,3 +98,13 @@ In `animated-ascii.js` you can also change:
 ## What's alive
 
 - **Cinematic, borderless scene**: fills the window, fades in from black, starts close on the
+  eyes and pulls back; the portrait's edges feather into a drifting ASCII backdrop with a beam
+  of light, vignette, film grain and a soft glow
+- **Decoding reveal**: characters scramble, then settle, from the face outwards
+- **Breathing**: the lower body rises, widens slightly and sways
+- **Hair in the wind**: only some strands catch the wind (plus loose flyaways), pushed in the
+  `wind` direction and settling back, like real hair
+- **Flyaway hairs**: thin strands over the background drawn as faint `- / | \ ~` strokes
+- **Blinking** and **eyes that follow** your cursor
+- **Fingers**: each finger gets a bright core, a dark gap from its neighbour and a glint
+- **Shimmer**, dust, cursor ripples and click ripples; respects "reduce motion"
