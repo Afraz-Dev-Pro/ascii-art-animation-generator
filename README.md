@@ -18,3 +18,13 @@ server, and **your photo never leaves your computer**.
 
 ---
 
+## 1. Try it in 30 seconds
+
+1. Download this repo (**Code → Download ZIP**, then unzip) or `git clone` it.
+2. Double-click **`index.html`** to open it in Chrome, Edge, Firefox or Safari.
+3. Click **Choose a photo** (or drop a photo onto the page).
+4. Press **`C`**, then click **the eye on the left of the screen**, **the eye on the right**, and
+   **the bottom of the chin**. Blinking and eye-tracking switch on.
+
+That's the whole portrait, live in your browser. Read on to make it permanent and fine-tune it.
+
