@@ -108,3 +108,13 @@
     const lumAt = (c, r) => {
       const j = (clamp(r, 0, rows - 1) * cols + clamp(c, 0, cols - 1)) * 4;
       return (0.299 * px[j] + 0.587 * px[j + 1] + 0.114 * px[j + 2]) / 255;
+    };
+    const localMean = (c, r) => {
+      let sum = 0, n = 0;
+      for (let y = r - 2; y <= r + 2; y++) for (let x = c - 4; x <= c + 4; x++) { sum += lumAt(x, y); n++; }
+      return sum / n;
+    };
+
+    // Background = transparent pixels, plus near-white pixels connected to the
+    // photo's border (flood fill), so plain white backdrops disappear too.
+    const isBackdrop = (c, r) => {
