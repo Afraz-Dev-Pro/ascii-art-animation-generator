@@ -268,3 +268,13 @@
     applyTheme();
     buildEyes();
     return true;
+  }
+
+  // Flyaway hairs: thin strands that reach out over the photo's white background.
+  // They are only a pixel or two wide, so we look at the photo in finer detail (4×4 samples
+  // per character), measure how much of each background spot is covered by dark hair, and
+  // work out which way the strand runs so it can be drawn as - / | \ .
+  function addFlyaways() {
+    const SUB = 4, w = cols * SUB, h = rows * SUB;
+    const hi = document.createElement("canvas");
+    hi.width = w; hi.height = h;
