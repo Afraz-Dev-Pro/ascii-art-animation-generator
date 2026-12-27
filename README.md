@@ -138,3 +138,7 @@ In `animated-ascii.js` you can also change:
    characters near the edge fade out over ~60px so there's no visible border.
 4. Every frame, each character gets small offsets for breathing, hair, cursor and ripples; eye
    characters are swapped to move the pupils and close the lids.
+
+## License
+
+[MIT](LICENSE): free to use, change and share.
