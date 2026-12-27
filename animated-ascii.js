@@ -678,3 +678,13 @@
     const img = new Image();
     img.onload = () => {
       image = img;
+      if (newSettings) settings = newSettings;
+      startTime = performance.now();
+      const ok = build();
+      if (onDone) onDone(ok);
+    };
+    img.onerror = () => {
+      showToast("Could not load that image. Try a standard PNG, JPG, WebP, or GIF photo.");
+      if (!image && welcome) welcome.hidden = false;
+      if (onDone) onDone(false);
+    };
