@@ -208,3 +208,13 @@
         }
         cells.push(cell);
         grid[r][c] = cell;
+      }
+    }
+
+    // Backdrop grid: bigger, faint characters. Skip spots hidden behind the portrait.
+    bg.h = cellH * 2; bg.w = bg.h * CHAR_ASPECT;
+    bg.cols = Math.ceil(stage.w / bg.w); bg.rows = Math.ceil(stage.h / bg.h);
+    bg.skip = new Uint8Array(bg.cols * bg.rows);
+    for (let r = 0; r < bg.rows; r++) for (let c = 0; c < bg.cols; c++) {
+      const gc = Math.floor((stage.x + (c + 0.5) * bg.w - offsetX) / cellW);
+      const gr = Math.floor((stage.y + (r + 0.5) * bg.h - offsetY) / cellH);
