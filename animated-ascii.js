@@ -768,3 +768,13 @@
   window.addEventListener("blur", () => { mouse.active = false; });
   window.addEventListener("pointerdown", (e) => {
     if (e.target.closest && e.target.closest("#welcome, #toast pre")) return;
+    if (calib && calib.done) { calib = null; showToast(""); return; }
+    if (calib && e.target.closest && e.target.closest("#toast")) return;
+    if (calib) { calibClick(e.clientX, e.clientY); return; }
+    setMouse(e.clientX, e.clientY);
+    ripples.push({ x: e.clientX, y: e.clientY, t: (performance.now() - startTime) / 1000 });
+  });
+  window.addEventListener("keydown", (e) => {
+    const k = e.key.toLowerCase();
+    if (k === "t") { theme = theme === "dark" ? "paper" : "dark"; localStorage.setItem("ascii-theme", theme); applyTheme(); }
+    if (k === "s") {   // save the current frame
