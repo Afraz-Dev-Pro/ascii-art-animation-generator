@@ -488,3 +488,13 @@
       // Breathing moves the whole lower body: the chest rises, widens slightly and settles,
       // and the shoulders sway a touch from side to side.
       const lower = smooth(0.45, 1, cell.body);
+      y -= breathe * 3.2 * lower;
+      x += (x - chestX) * 0.006 * breathe * lower + Math.sin(t * 0.55) * 1.6 * lower * motion;
+
+      // Hair sways like it is caught in a soft breeze.
+      // Hair: gusts push the strands that catch the wind in the wind's direction,
+      // then they settle back. The push grows toward the tips.
+      if (cell.hair) {
+        const w = cell.hair * motion * cell.sAmp;
+        const sp = cell.sSpeed, ph = cell.sPhase;
+        const gust = Math.pow(0.5 + 0.5 * Math.sin(t * sp + ph - cell.r * 0.09), 2);   // 0..1
