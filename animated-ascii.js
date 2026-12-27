@@ -18,3 +18,13 @@
   const SCRAMBLE = "!<>-_\\/[]{}=+*^?#%@$&01";
   const FONT = "'Courier New', ui-monospace, Menlo, monospace";
   const CHAR_ASPECT = 0.6;             // monospace glyph width ÷ height
+  const CHAR_SIZE = 9.5;               // character height in px: smaller = more detail
+  const REVEAL_SECONDS = 3.4;
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const canvas = document.getElementById("portrait");
+  const ctx = canvas.getContext("2d");
+
+  let settings = window.PORTRAIT_SETTINGS || {};
+  let theme = localStorage.getItem("ascii-theme") || "dark"; // "dark" | "paper"
+  let image = null;
