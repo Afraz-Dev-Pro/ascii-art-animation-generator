@@ -318,3 +318,13 @@
         let ch = "~";
         if (spread > 0.35) {
           const a = ((angle % Math.PI) + Math.PI) % Math.PI;          // 0..π, y points down
+          ch = a < Math.PI / 8 || a > (7 * Math.PI) / 8 ? "-" : a < (3 * Math.PI) / 8 ? "\\" : a < (5 * Math.PI) / 8 ? "|" : "/";
+        }
+        const strand = Math.floor((c + Math.sin(r * 0.08) * 2.5) / 1.5);
+        cells.push({
+          c, r, R: R / n, G: G / n, B: B / n, lum: 0.3, wisp: ch,
+          fade: clamp(cover * 2.2, 0.25, 0.85),          // thin strands are faint
+          hair: 1, strand, body: r / rows,
+          sPhase: hash(strand, 1) * 6.283, sSpeed: 0.6 + hash(strand, 2) * 0.8,
+          // Flyaways always catch the wind, more on the windward side.
+          sAmp: (0.7 + hash(strand, 3) * 0.8) * (0.4 + 0.6 * smooth(face.x - 0.05, face.x + 0.3, c / cols)),
