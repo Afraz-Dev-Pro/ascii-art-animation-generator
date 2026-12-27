@@ -548,3 +548,13 @@
           glow = Math.max(glow, k);
         }
       }
+
+      // Shimmer: a few random characters twinkle each moment.
+      if (p >= 1 && hash(cell.c, cell.r, Math.floor(t * 4)) > 0.996) glow = Math.max(glow, 0.6);
+
+      if (ch === " ") continue;
+      if (color + alpha !== lastStyle) {
+        ctx.fillStyle = color; ctx.globalAlpha = alpha; lastStyle = color + alpha;
+      }
+      ctx.fillText(ch, x, y);
+      if (glow > 0.03) glowing.push(ch, x, y, glow * cell.fade);
