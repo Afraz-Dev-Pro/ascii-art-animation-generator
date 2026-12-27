@@ -698,3 +698,13 @@
   const showToast = (html) => { toast.innerHTML = html; toast.hidden = !html; };
   const IMAGE_EXT = /\.(png|jpe?g|gif|webp|bmp|svg|avif|ico)$/i;
 
+  function loadFile(file) {
+    if (!file) return;
+    const isImg = file.type ? file.type.startsWith("image/") : IMAGE_EXT.test(file.name || "");
+    if (!isImg) {
+      showToast("Unsupported file. Please choose a PNG, JPG, WebP, or GIF image.");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onerror = () => showToast("Could not read that file from disk.");
+    reader.onload = () => {
