@@ -38,3 +38,13 @@ const out = path.join(root, "my-portrait.js");
 const readSettings = (f) => {
   if (!fs.existsSync(f)) return null;
   const text = fs.readFileSync(f, "utf8");
+  const m = text.match(/window\.PORTRAIT_SETTINGS\s*=\s*\{/);
+  if (!m) return null;
+  const start = m.index + m[0].length - 1;
+  let depth = 0, quote = null, inLineComment = false, inBlockComment = false;
+  for (let i = start; i < text.length; i++) {
+    const ch = text[i], next = text[i + 1];
+    if (inLineComment) { if (ch === "\n") inLineComment = false; continue; }
+    if (inBlockComment) { if (ch === "*" && next === "/") { inBlockComment = false; i++; } continue; }
+    if (quote) {
+      if (ch === "\\") { i++; continue; }
