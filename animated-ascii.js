@@ -238,3 +238,13 @@
     // Characters near the edge fade out, so the portrait melts into the backdrop.
     const FEATHER = Math.round(60 / cellH);   // ~60px soft edge, whatever the character size
     const dist = new Float32Array(cols * rows).fill(FEATHER);
+    const queue = [];
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const i = r * cols + c;
+      if (bgMask[i]) { dist[i] = 0; queue.push(i); }
+      else {
+        const edge = Math.min(c + 1, cols - c, r + 1, rows - r);   // distance to the photo's border
+        if (edge < FEATHER) { dist[i] = edge; queue.push(i); }
+      }
+    }
+    for (let q = 0; q < queue.length; q++) {
