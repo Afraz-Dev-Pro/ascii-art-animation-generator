@@ -328,3 +328,13 @@
           sPhase: hash(strand, 1) * 6.283, sSpeed: 0.6 + hash(strand, 2) * 0.8,
           // Flyaways always catch the wind, more on the windward side.
           sAmp: (0.7 + hash(strand, 3) * 0.8) * (0.4 + 0.6 * smooth(face.x - 0.05, face.x + 0.3, c / cols)),
+          delay: 0.4 + (REVEAL_SECONDS - 1.2) + hash(c, r) * 0.6, seed: hash(r, c, 7),
+        });
+      }
+    }
+  }
+
+  // Character + colour for every cell depend on the theme.
+  function applyTheme() {
+    document.body.dataset.theme = theme;
+    for (const cell of cells) {
