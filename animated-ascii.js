@@ -428,3 +428,13 @@
     const intro = easeOut(t / (REVEAL_SECONDS + 1.6));
     const fx = offsetX + face.x * cols * cellW;
     const fy = offsetY + (eyeY + (face.y - eyeY) * intro) * rows * cellH;
+    const zoom = (1 + (1 - intro) * 0.9 * motion) *
+                 (1 + motion * 0.05 * smooth(REVEAL_SECONDS, REVEAL_SECONDS + 5, t) * (0.5 - 0.5 * Math.cos(t * 0.14)));
+    const driftX = Math.sin(t * 0.21) * 8 * motion, driftY = Math.cos(t * 0.17) * 5 * motion;
+    const breathe = Math.sin(t * 1.25) * motion;  // ~12 breaths a minute
+    ctx.save();
+    ctx.translate(fx + driftX, fy + driftY);
+    ctx.scale(zoom, zoom);
+    ctx.translate(-fx, -fy);
+
+    // Screen → portrait space (so the cursor lines up even while zoomed).
