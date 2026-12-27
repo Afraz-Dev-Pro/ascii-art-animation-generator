@@ -58,3 +58,13 @@
   };
 
   // Is point (x, y) inside the polygon [[x, y], ...]?
+  const pointInPoly = (x, y, poly) => {
+    let inside = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const [xi, yi] = poly[i], [xj, yj] = poly[j];
+      if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+    }
+    return inside;
+  };
+
+  // ---------- Layout: the portrait framed inside the window ----------
