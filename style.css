@@ -8,3 +8,13 @@ html, body {
   user-select: none;
 }
 body[data-theme="paper"] { background: #f2f2f2; }
+
+#portrait { position: fixed; inset: 0; display: block; cursor: crosshair; }
+
+#welcome {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
