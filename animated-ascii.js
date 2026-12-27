@@ -338,3 +338,13 @@
   function applyTheme() {
     document.body.dataset.theme = theme;
     for (const cell of cells) {
+      const { lum, R, G, B } = cell;
+      // High contrast: shadows thin out, skin and highlights become bright solid glyphs.
+      const n = clamp(((theme === "dark" ? lum : 1 - lum) - 0.04) / 0.92, 0, 1);
+      // Dark hair still gets light strokes; edge characters get lighter so the outline dissolves.
+      const ink = (0.2 + 0.8 * Math.pow(n, 0.85)) * (0.45 + 0.55 * cell.fade);
+      cell.ink = ink;
+      cell.ch = cell.wisp || RAMP[clamp(Math.round(ink * (RAMP.length - 1)), 0, RAMP.length - 1)];
+
+      // Colour: the photo's own colour, a little more saturated, at the brightness of the tone.
+      const grey = (R + G + B) / 3, sat = 1.35;
