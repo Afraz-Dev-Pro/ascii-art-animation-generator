@@ -1,0 +1,10 @@
+# Keep personal photos and generated portrait data private
+my-portrait.js
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.gif
+*.heic
+*.heif
+*.avif
