@@ -18,3 +18,13 @@ const MIME_TYPES = {
   jpeg: "image/jpeg",
   png: "image/png",
   gif: "image/gif",
+  webp: "image/webp",
+  svg: "image/svg+xml",
+  bmp: "image/bmp",
+  avif: "image/avif",
+  ico: "image/x-icon",
+};
+const rawExt = path.extname(file).slice(1).toLowerCase();
+const mime = MIME_TYPES[rawExt] || `image/${rawExt || "png"}`;
+if (!MIME_TYPES[rawExt]) {
+  console.warn(`Warning: .${rawExt || "(none)"} may not decode in all browsers. Prefer JPG, PNG, WebP, or GIF.`);
